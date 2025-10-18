@@ -4,11 +4,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.alura.roomBooker.models.Room;
 import com.alura.roomBooker.repositories.RoomRepository;
 
 @Service
+@Transactional(readOnly = true)
 public class RoomService {
 
     private final RoomRepository roomRepository;
@@ -27,10 +29,12 @@ public class RoomService {
                 .orElseThrow();
     }
 
+    @Transactional
     public Room createRoom(Room room) {
         return roomRepository.save(room);
     }
 
+    @Transactional
     public Room updateRoom(Long id, Room updatedRoom) {
         Room existingRoom = getRoomById(id);
 
@@ -44,6 +48,7 @@ public class RoomService {
         return roomRepository.save(existingRoom);
     }
 
+    @Transactional
     public void deactivateRoom(Long id) {
         Room room = getRoomById(id);
         room.deactivate();

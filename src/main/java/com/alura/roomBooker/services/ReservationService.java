@@ -5,11 +5,13 @@ import java.time.LocalDateTime;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.alura.roomBooker.models.Reservation;
 import com.alura.roomBooker.repositories.ReservationRepository;
 
 @Service
+@Transactional(readOnly = true)
 public class ReservationService {
 
     private final ReservationRepository reservationRepository;
@@ -18,6 +20,7 @@ public class ReservationService {
         this.reservationRepository = reservationRepository;
     }
 
+    @Transactional
     public void cancelReservation(Long reservationId) {
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
         reservation.cancel();
@@ -36,6 +39,7 @@ public class ReservationService {
                 .orElseThrow();
     }
 
+    @Transactional
     public Reservation createReservation(Reservation reservation) {
 
         var room = reservation.getRoom();
@@ -53,6 +57,7 @@ public class ReservationService {
         return reservation;
     }
 
+    @Transactional
     public Reservation updateReservation(Long reservationId, Reservation updatedReservation) {
         Reservation existingReservation = reservationRepository.findById(reservationId)
                 .orElseThrow();
