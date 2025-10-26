@@ -55,4 +55,8 @@ public class Reservation {
         this.status = ReservationStatus.CANCELLED;
     }
 
+    public boolean isActive() {
+        return this.status == ReservationStatus.ACTIVE;
+    }
+
 }
