@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.alura.roomBooker.exceptions.ResourceNotFoundException;
 import com.alura.roomBooker.models.Room;
 import com.alura.roomBooker.repositories.RoomRepository;
 
@@ -26,7 +27,7 @@ public class RoomService {
 
     public Room getRoomById(Long id) {
         return roomRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new ResourceNotFoundException("Room", id));
     }
 
     @Transactional

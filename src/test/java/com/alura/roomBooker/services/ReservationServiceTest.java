@@ -41,7 +41,7 @@ public class ReservationServiceTest {
     @BeforeEach
     void setUp() {
         room = new Room("Room", 10);
-        user = new User("User", "test@mail.com");
+        user = new User("John Doe", "john.doe@example.com");
 
         ReflectionTestUtils.setField(room, "id", 1L);
         ReflectionTestUtils.setField(user, "id", 1L);

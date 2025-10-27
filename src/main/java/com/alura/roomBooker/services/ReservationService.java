@@ -7,6 +7,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.alura.roomBooker.exceptions.ResourceNotFoundException;
 import com.alura.roomBooker.models.Reservation;
 import com.alura.roomBooker.repositories.ReservationRepository;
 
@@ -22,7 +23,8 @@ public class ReservationService {
 
     @Transactional
     public void cancelReservation(Long reservationId) {
-        Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
+        Reservation reservation = reservationRepository.findById(reservationId)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation", reservationId));
         reservation.cancel();
         reservationRepository.save(reservation);
 
@@ -36,7 +38,7 @@ public class ReservationService {
 
     public Reservation getReservationById(Long id) {
         return reservationRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
     }
 
     @Transactional
@@ -60,7 +62,7 @@ public class ReservationService {
     @Transactional
     public Reservation updateReservation(Long reservationId, Reservation updatedReservation) {
         Reservation existingReservation = reservationRepository.findById(reservationId)
-                .orElseThrow();
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation not found with id: " + reservationId));
 
         var room = updatedReservation.getRoom();
 
